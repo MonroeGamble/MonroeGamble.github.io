@@ -3,31 +3,35 @@
 const COLORS = { // fixed per brand; checked for color-vision deficiency on the map's blue
   "Applebee's": '#E4A52E', 'Taco Bell': '#AA64FE', 'Panera Bread': '#9DFA7F',
   "Arby's": '#4BB3E6', 'Pizza Hut': '#EB403E', "Wendy's": '#FAD7EF',
+  'Planet Fitness': '#E500A8', '7 Brew': '#00CC88',
 };
 const ICONS = {
   "Applebee's": 'applebees', 'Taco Bell': 'taco-bell', 'Panera Bread': 'panera-bread',
   "Arby's": 'arbys', 'Pizza Hut': 'pizza-hut', "Wendy's": 'wendys',
+  'Planet Fitness': 'planet-fitness', '7 Brew': '7-brew',
 };
 const icon = (name) => ICONS[name] ? `<img class="ring" src="assets/img/brands/${ICONS[name]}.png" width="160" height="160" alt="">` : '<i class="ring"></i>';
 const NOTES = {
   2017: 'Three brands to start: Applebee’s, Taco Bell and Panera Bread.',
   2019: 'Arby’s appears all at once. Flynn bought 368 restaurants from U.S. Beef Corp. in 2018.',
   2022: 'The map nearly doubles. Flynn <a href="https://www.otpp.com/en-ca/about-us/news-and-insights/2021/flynn-restaurant-group-acquires-937-pizza-hut-locations-and-194-wendy-s-locations-in-the-u-s-from-npc-international/">bought 937 Pizza Huts and 194 Wendy’s</a> from the bankrupt NPC International in 2021.',
+  2024: 'Gyms arrive. Flynn bought Alder Partners, a Planet Fitness operator in Georgia and Massachusetts, in 2023.',
+  2026: 'Flynn bought 98 more Planet Fitness clubs in March and opened its first 7 Brew in November. Hollow circles are 7 Brew sites signed but not open.',
 };
-const W = 1000, H = 622, OY = 16, YEAR_MS = 1000, HOLD = { 2017: 1200, 2019: 2600, 2022: 3400 };
+const W = 1000, H = 622, OY = 16, YEAR_MS = 1000, HOLD = { 2017: 1200, 2019: 2600, 2022: 3400, 2024: 2600 };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s);
 const fmt = (n) => n.toLocaleString('en-US');
 
 const root = $('#network'), cv = $('#map'), ctx = cv.getContext('2d'), stage = $('.stage'), tip = $('.tip');
-let D, states, sites, year, p = 1, playing = false, only = -1, hover = null, raf = 0, last = 0, hold = 0;
+let D, planned, states, sites, year, p = 1, playing = false, only = -1, hover = null, raf = 0, last = 0, hold = 0;
 let view = { k: 1, x: 0, y: 0 }, scale = 1;
 
 init().catch((e) => { console.error(e); $('.note').textContent = 'The map data could not be loaded. Please refresh the page.'; });
 
 async function init() {
   const [d, st] = await Promise.all([root.dataset.src, 'data/states.json'].map((u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); })));
-  D = d; states = new Path2D(st.join(''));
+  D = d; states = new Path2D(st.join('')); planned = (D.planned ?? []).map(([b, x, y]) => ({ b, x, y: y + OY }));
   // New locations spread outward from the middle of that year's additions for the brand.
   const groups = {};
   sites = D.sites.map(([b, x, y, a, z, pl]) => ({ b, x, y: y + OY, a, z, pl }));
@@ -57,7 +61,7 @@ function go(y, animate) {
   year = y; p = animate && !still ? 0 : 1; hold = HOLD[y] ?? 450;
   const i = y - D.years[0], c = D.counts[i], total = sum(c), prev = i ? sum(D.counts[i - 1]) : 0, diff = total - prev;
   $('.year').textContent = y;
-  $('.note').innerHTML = NOTES[y] ?? (Math.abs(diff) < 15 ? 'A quiet year: the map barely changes.' : `A net ${diff > 0 ? 'gain' : 'loss'} of ${fmt(Math.abs(diff))} mapped restaurants.`);
+  $('.note').innerHTML = NOTES[y] ?? (Math.abs(diff) < 15 ? 'A quiet year: the map barely changes.' : `A net ${diff > 0 ? 'gain' : 'loss'} of ${fmt(Math.abs(diff))} mapped locations.`);
   $('#nstates').textContent = D.states[i];
   document.querySelectorAll('.bars button').forEach((b, j) => {
     b.classList.toggle('past', j < i);
@@ -90,7 +94,7 @@ function tally() {
   else for (const s of sites) if (amount(s) > 0.5) n[s.b]++;
   $('#ntotal').textContent = fmt(sum(n));
   $('#nbrands').textContent = n.filter(Boolean).length;
-  document.querySelectorAll('.brands button').forEach((b, i) => { b.lastChild.textContent = n[i] ? fmt(n[i]) : 'not yet'; b.classList.toggle('zero', !n[i]); });
+  document.querySelectorAll('.brands button').forEach((b, i) => { const q = year === D.years[1] && p === 1 ? planned.filter((s) => s.b === i).length : 0; b.lastChild.textContent = (n[i] ? fmt(n[i]) : 'not yet') + (q ? ` open, ${q} signed` : ''); b.classList.toggle('zero', !n[i]); });
 }
 const sum = (a) => a.reduce((t, v) => t + v, 0);
 
@@ -117,6 +121,10 @@ function draw() {
     ctx.arc(s.x, s.y, base * (fresh ? 1 + 2.4 * (1 - a) : a), 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
+  if (year === D.years[1] && p === 1) for (const s of planned) { // signed, not open
+    if (only >= 0 && s.b !== only) continue;
+    ctx.lineWidth = 1.8 * px; ctx.strokeStyle = COLORS[D.brands[s.b]]; ctx.beginPath(); ctx.arc(s.x, s.y, base + 1.5 * px, 0, 7); ctx.stroke();
+  }
   if (hover) { ctx.lineWidth = 2 * px; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(hover.x, hover.y, base + 3 * px, 0, 7); ctx.stroke(); }
 }
 
@@ -128,7 +136,7 @@ function nearest(e) {
   return best;
 }
 function showTip(s) {
-  hover = s; const since = s.a === D.years[0] ? `Held in ${s.a} or earlier` : `First listed under Flynn in ${s.a}`;
+  hover = s; const since = s.a === D.years[0] ? `Held in ${s.a} or earlier` : `With Flynn on this map since ${s.a}`;
   const name = D.brands[s.b]; tip.style.setProperty('--c', COLORS[name]);
   tip.innerHTML = icon(name) + '<b></b><span></span><span></span>';
   [name, D.places[s.pl], since].forEach((t, i) => (tip.children[i + 1].textContent = t));
@@ -172,7 +180,7 @@ function buildBars() {
   const max = Math.max(...D.counts.map(sum)), box = $('.bars');
   D.counts.forEach((c, i) => {
     const y = D.years[0] + i, b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', `${y}: ${fmt(sum(c))} mapped restaurants`);
+    b.type = 'button'; b.setAttribute('aria-label', `${y}: ${fmt(sum(c))} mapped locations`);
     b.innerHTML = `<div class="stack">${c.map((v, j) => (v ? `<i style="height:${(v / max) * 82}px;background:${COLORS[D.brands[j]]}"></i>` : '')).join('')}</div><span>${y}</span>`;
     b.onclick = () => pick(y); box.append(b);
   });

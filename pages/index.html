@@ -1,40 +1,37 @@
 title: Monroe Gamble | Finance PhD candidate, MIT Sloan
 description: Monroe Gamble studies who owns franchised businesses, how they are financed, and why so many end up inside a few large companies.
-<section class="hero" id="network" data-src="data/flynn.json">
+<section class="hero">
   <div class="hero-grid">
     <div class="lede">
       <h1>Who owns the restaurant down the street?</h1>
-      <p>Often a company you have never heard of. This is Flynn Group, one franchisee, adding restaurants and brands year by year.</p>
+      <p>Often a company you have never heard of. This is Flynn Group, one franchisee, adding restaurants, then gyms, then coffee stands.</p>
       <div class="me">
         <img src="assets/img/portrait-square.jpg" width="104" height="104" alt="Monroe Gamble">
         <p>I’m Monroe Gamble, a finance PhD candidate at MIT Sloan. I study who owns franchised businesses, how they are financed, and why large operators keep getting larger.</p>
       </div>
     </div>
     <div class="stage">
-      <canvas id="map" role="img" aria-label="Map of the lower 48 states with one circle per restaurant operated by Flynn Group, colored by brand. Yearly counts are in the table below the map."></canvas>
-      <button class="btn zoomout" type="button" hidden>Zoom out</button>
-      <div class="tip" hidden></div>
+      <img id="film-still" src="assets/img/flynn-map.png" width="1000" height="790" alt="Map of the lower 48 states in 2026, with one circle per Flynn Group location, colored by brand. The total grows from {{first}} to {{last}}. Yearly counts are in the table below.">
+      <img id="film" data-src="assets/img/flynn-map.gif" width="1000" height="790" alt="Animated map of the lower 48 states, 2017 to 2026, with one circle per Flynn Group location, colored by brand. The total grows from {{first}} to {{last}}. Yearly counts are in the table below." hidden>
+      <button class="btn" id="film-toggle" type="button">Pause</button>
     </div>
   </div>
   <div class="deck">
-    <div class="now">
-      <div class="year">2026</div>
-      <div class="tally"><b><span id="ntotal">2,158</span> restaurants</b><span id="nbrands">6</span> brands, <span id="nstates">43</span> states</div>
-      <p class="note"></p>
-    </div>
-    <div class="time">
-      <button class="btn" id="play" type="button">Pause</button>
-      <div class="bars" role="group" aria-label="Choose a year"></div>
-    </div>
-    <div class="brands" role="group" aria-label="Show one brand"></div>
+    <ul class="brands" aria-label="Mapped locations by brand, 2026">{{legend}}</ul>
+    <dl class="moments">
+      <div><dt>2019</dt><dd>Arby’s appears all at once. Flynn bought 368 restaurants from U.S. Beef Corp. in 2018.</dd></div>
+      <div><dt>2022</dt><dd>The map nearly doubles. Flynn <a href="https://www.otpp.com/en-ca/about-us/news-and-insights/2021/flynn-restaurant-group-acquires-937-pizza-hut-locations-and-194-wendy-s-locations-in-the-u-s-from-npc-international/">bought 937 Pizza Huts and 194 Wendy’s</a> out of a bankruptcy in 2021.</dd></div>
+      <div><dt>2024</dt><dd>Gyms arrive. Flynn bought a 37-club Planet Fitness operator in Georgia and Massachusetts in 2023.</dd></div>
+      <div><dt>2026</dt><dd>Flynn <a href="https://www.businesswire.com/news/home/20260330392802/en/HGGC-Completes-Sale-of-Grand-Fitness-Partners-to-Flynn-Group">buys 98 more clubs</a> and <a href="https://thebusinessjournal.com/7-brew-coffee-visalia-opening-nov-23">opens its first 7 Brew</a>, in Visalia, California.</dd></div>
+    </dl>
   </div>
 </section>
 <div class="under">
   <details>
     <summary>How to read this map, and yearly counts</summary>
-    <p>Each circle is one restaurant, and each brand keeps its color. Click the map to zoom in, point at a circle to see where it is, or pick a brand to see it alone.</p>
-    <p>Locations come from the franchisee lists that franchisors publish in their Franchise Disclosure Documents. Years are filing years, so a list usually describes the end of the year before. The map shows restaurants whose address could be placed, so counts run below Flynn’s actual totals, especially for Wendy’s. Where one year’s list is missing or incomplete, a restaurant listed both before and after is assumed to have been held throughout. The timeline starts in 2017, the first year with a usable Applebee’s list; Flynn owned restaurants long before that. Legal entities were matched to Flynn using disclosures and court records.</p>
-    <div class="scroll"><table id="counts"><caption class="skip">Mapped restaurants by brand and year</caption></table></div>
+    <p>Each circle is one location, and each brand keeps its color. The two hollow circles in 2026 are 7 Brew sites Flynn has signed but, in the latest list, not opened. They are not in the totals.</p>
+    <p>Locations come from the franchisee lists that franchisors publish in their Franchise Disclosure Documents. Years are filing years, so a list usually describes the end of the year before. There are two exceptions in 2026: the Planet Fitness clubs Flynn bought in March, and the 7 Brew that opened in November, were added from news reports. The map shows only locations whose address could be placed, so counts run below Flynn’s actual totals, especially for Wendy’s. Where one year’s list is missing or incomplete, a location listed both before and after is assumed to have been held throughout. The timeline starts in 2017, the first year with a usable Applebee’s list; Flynn owned restaurants long before that. Legal entities were matched to Flynn using disclosures, court records and press reports.</p>
+    <div class="scroll"><table><caption class="skip">Mapped locations by brand and year</caption>{{counts}}</table></div>
   </details>
 </div>
 <section class="wrap">
@@ -51,4 +48,10 @@ description: Monroe Gamble studies who owns franchised businesses, how they are 
   </div>
   <p><a class="more" href="research.html">All research and publications</a></p>
 </section>
-<script type="module" src="assets/network-map.js"></script>
+<script>
+  // two stacked images: the GIF while playing, a still of 2026 while paused
+  const film = document.getElementById('film'), still = document.getElementById('film-still'), toggle = document.getElementById('film-toggle');
+  const show = (on) => { if (on && !film.src) film.src = film.dataset.src; film.hidden = !on; still.hidden = on; toggle.textContent = on ? 'Pause' : 'Play'; };
+  toggle.onclick = () => show(film.hidden);
+  show(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
