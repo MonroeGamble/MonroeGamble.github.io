@@ -28,15 +28,10 @@ p{margin:0 0 1em}
 
 /* home map */
 .stage{position:relative}
-.stage>img{width:100%}.stage>img[hidden]{display:none}
+.stage{margin-bottom:14px}.stage img{width:100%}
 .btn{font:500 .9rem/1 Overpass,sans-serif;color:var(--ink);background:#fff;border:1px solid #B4BDC9;border-radius:6px;padding:10px 14px 8px;cursor:pointer}
 .btn:hover{background:var(--tint)}
-#film-toggle{position:absolute;right:0;bottom:20%}
-.brands{list-style:none;margin:20px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
-.brands li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:11px;line-height:1.25}
-/* brand icon, ringed in the brand's map color */
-.ring{width:42px;max-width:none;height:42px;border-radius:50%;object-fit:cover;border:3px solid var(--c);background:#fff;grid-row:1/span 2;align-self:center}
-.brands b{align-self:end;white-space:nowrap}.brands span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+#film-toggle{position:absolute;right:0;bottom:33%}
 summary{cursor:pointer;width:fit-content;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 summary:hover{color:var(--link)}
 .moments{margin:16px 0}.moments div{display:grid;grid-template-columns:3.4em minmax(0,1fr);padding:4px 0}
@@ -50,6 +45,7 @@ th:first-child,td:first-child{text-align:left}
 .paper{margin:0 0 1.25em}.paper p{margin:0}
 .paper p a{color:var(--link);text-decoration:none}.paper p a:hover{text-decoration:underline}
 .paper details{font-size:.94rem;margin-top:3px}.paper details p{margin:8px 0 4px;color:#334155}
+.paper .extra{font-size:.94rem;margin-top:3px}
 .paper .status{color:var(--ink-2);margin:2px 0 6px}
 
 /* other pages */
@@ -102,8 +98,6 @@ blockquote p{margin:0}
   .lists{columns:1}
 }
 @media (max-width:620px){
-  .brands{grid-template-columns:repeat(2,1fr);gap:12px 10px}
-  .brands li{grid-template-columns:36px minmax(0,1fr);column-gap:9px}.brands b{font-size:.95rem;letter-spacing:-.01em}.ring{width:36px;height:36px}
   .top nav{gap:4px 15px;font-size:.95rem}
   #film-toggle{position:static;margin-top:10px}
   .rows>li{grid-template-columns:minmax(0,1fr)}
