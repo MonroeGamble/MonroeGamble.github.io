@@ -16,8 +16,9 @@ FILL = {
     '{{counts}}': '<tr><th scope="col">Year</th>' + ''.join(f'<th scope="col">{b}</th>' for b in D['brands']) + '<th scope="col">Total</th></tr>'
         + ''.join(f"<tr><td>{D['years'][0] + i}</td>" + ''.join(f"<td>{v or ''}</td>" for v in c) + f'<td><b>{sum(c):,}</b></td></tr>' for i, c in enumerate(D['counts'])),
 }
+FILL['{{cv}}'] = CV
 CUR = ' aria-current="page"'
-NAV = [('research.html', 'Research'), ('about.html', 'About'), ('graduation-will.html', 'Graduation Will'), (CV, 'CV')]
+NAV = [('index.html', 'Home'), ('research.html', 'Research'), ('about.html', 'About'), ('graduation-will.html', 'Graduation Will'), (CV, 'CV')]
 for f in sorted(os.listdir(os.path.join(ROOT, 'pages'))):
     s = open(os.path.join(ROOT, 'pages', f), encoding='utf-8').read()
     title, desc, body = re.match(r'title: ([^\n]*)\ndescription: ([^\n]*)\n(.*)', s, re.S).groups()
@@ -34,18 +35,27 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'pages'))):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://monroegamble.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B2A66">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/fonts/overpass-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="name" href="index.html">Monroe Gamble</a><nav aria-label="Main">{nav}</nav></header>
+<header class="top"><nav aria-label="Main">{nav}</nav></header>
+<div class="page">
+<aside class="side">
+<img src="assets/img/portrait-square.jpg" width="200" height="200" alt="Monroe Gamble">
+<div>
+<p class="who">Monroe Gamble</p>
+<p>PhD Candidate, MIT Sloan</p>
+<ul><li>Cambridge, MA</li><li>jmgamble at mit dot edu</li><li><a href="https://scholar.google.com/citations?user=ZUn-1l8AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/MonroeGamble">GitHub</a></li><li><a href="https://www.linkedin.com/in/monroegamble/">LinkedIn</a></li></ul>
+</div>
+</aside>
 <main id="main">
 {body.strip()}
 </main>
-<footer class="foot"><span>jmgamble at mit dot edu</span><a href="https://scholar.google.com/citations?user=ZUn-1l8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/monroegamble/">LinkedIn</a><a href="https://github.com/MonroeGamble">GitHub</a></footer>
+</div>
 </body>
 </html>
 ''')

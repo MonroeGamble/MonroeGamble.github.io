@@ -1,9 +1,9 @@
 // Animated ownership map. One JSON file per franchisee (see tools/build_network.py):
 // add another owner by exporting data/<owner>.json and changing data-src in index.html.
-const COLORS = { // fixed per brand; checked for color-vision deficiency on the map's blue
-  "Applebee's": '#E4A52E', 'Taco Bell': '#AA64FE', 'Panera Bread': '#9DFA7F',
-  "Arby's": '#4BB3E6', 'Pizza Hut': '#EB403E', "Wendy's": '#FAD7EF',
-  'Planet Fitness': '#E500A8', '7 Brew': '#00CC88',
+const COLORS = { // fixed per brand; checked for color-vision deficiency on white
+  "Applebee's": '#D29402', 'Taco Bell': '#7115E4', 'Panera Bread': '#1D854F',
+  "Arby's": '#3F89DB', 'Pizza Hut': '#E91F10', "Wendy's": '#351106',
+  'Planet Fitness': '#E03DAE', '7 Brew': '#0C4B52',
 };
 const ICONS = {
   "Applebee's": 'applebees', 'Taco Bell': 'taco-bell', 'Panera Bread': 'panera-bread',
@@ -109,8 +109,8 @@ function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.setTransform(scale * dpr * k, 0, 0, scale * dpr * k, view.x * scale * dpr, view.y * scale * dpr);
   ctx.save(); ctx.translate(0, OY);
-  ctx.fillStyle = '#1C4188'; ctx.fill(states);
-  ctx.lineWidth = px; ctx.strokeStyle = '#3A60AB'; ctx.stroke(states); ctx.restore();
+  ctx.fillStyle = '#FFFFFF'; ctx.fill(states);
+  ctx.lineWidth = px; ctx.strokeStyle = '#B4BDC9'; ctx.stroke(states); ctx.restore();
   const base = Math.max(1.7, 2.9 * Math.min(1.15, scale)) * Math.pow(k, 0.45) * px;
   for (const s of sites) {
     const a = amount(s); if (!a) continue;
@@ -125,7 +125,7 @@ function draw() {
     if (only >= 0 && s.b !== only) continue;
     ctx.lineWidth = 1.8 * px; ctx.strokeStyle = COLORS[D.brands[s.b]]; ctx.beginPath(); ctx.arc(s.x, s.y, base + 1.5 * px, 0, 7); ctx.stroke();
   }
-  if (hover) { ctx.lineWidth = 2 * px; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(hover.x, hover.y, base + 3 * px, 0, 7); ctx.stroke(); }
+  if (hover) { ctx.lineWidth = 2 * px; ctx.strokeStyle = '#1A202C'; ctx.beginPath(); ctx.arc(hover.x, hover.y, base + 3 * px, 0, 7); ctx.stroke(); }
 }
 
 /* ---------- exploring ---------- */
