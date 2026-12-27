@@ -1,0 +1,54 @@
+title: Monroe Gamble | Finance PhD candidate, MIT Sloan
+description: Monroe Gamble studies who owns franchised businesses, how they are financed, and why so many end up inside a few large companies.
+<section class="hero" id="network" data-src="data/flynn.json">
+  <div class="hero-grid">
+    <div class="lede">
+      <h1>Who owns the restaurant down the street?</h1>
+      <p>Often a company you have never heard of. This is Flynn Group, one franchisee, adding restaurants and brands year by year.</p>
+      <div class="me">
+        <img src="assets/img/portrait-square.jpg" width="104" height="104" alt="Monroe Gamble">
+        <p>I’m Monroe Gamble, a finance PhD candidate at MIT Sloan. I study who owns franchised businesses, how they are financed, and why large operators keep getting larger.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="map" role="img" aria-label="Map of the lower 48 states with one circle per restaurant operated by Flynn Group, colored by brand. Yearly counts are in the table below the map."></canvas>
+      <button class="btn zoomout" type="button" hidden>Zoom out</button>
+      <div class="tip" hidden></div>
+    </div>
+  </div>
+  <div class="deck">
+    <div class="now">
+      <div class="year">2026</div>
+      <div class="tally"><b><span id="ntotal">2,158</span> restaurants</b><span id="nbrands">6</span> brands, <span id="nstates">43</span> states</div>
+      <p class="note"></p>
+    </div>
+    <div class="time">
+      <button class="btn" id="play" type="button">Pause</button>
+      <div class="bars" role="group" aria-label="Choose a year"></div>
+    </div>
+    <div class="brands" role="group" aria-label="Show one brand"></div>
+  </div>
+</section>
+<div class="under">
+  <details>
+    <summary>How to read this map, and yearly counts</summary>
+    <p>Each circle is one restaurant, and each brand keeps its color. Click the map to zoom in, point at a circle to see where it is, or pick a brand to see it alone.</p>
+    <p>Locations come from the franchisee lists that franchisors publish in their Franchise Disclosure Documents. Years are filing years, so a list usually describes the end of the year before. The map shows restaurants whose address could be placed, so counts run below Flynn’s actual totals, especially for Wendy’s. Where one year’s list is missing or incomplete, a restaurant listed both before and after is assumed to have been held throughout. The timeline starts in 2017, the first year with a usable Applebee’s list; Flynn owned restaurants long before that. Legal entities were matched to Flynn using disclosures and court records.</p>
+    <div class="scroll"><table id="counts"><caption class="skip">Mapped restaurants by brand and year</caption></table></div>
+  </details>
+</div>
+<section class="wrap">
+  <h2>Current research</h2>
+  <div class="papers">
+    <article class="paper">
+      <div><h3>Why do establishments accumulate in large franchisee organizations?</h3><p class="status">Dissertation, in progress</p></div>
+      <p>Franchising is usually explained by the owner behind the counter, whose own money is at stake. Many franchised locations now belong to companies with dozens or hundreds of them. I follow individual locations over time to learn how operators grow: whether they buy nearby stores, open new ones, or rely on advantages that come with size.</p>
+    </article>
+    <article class="paper">
+      <div><h3>Why does franchising persist? Evidence from private equity</h3><p class="status">Working paper, presented at The PhD Project, March 2026</p></div>
+      <p>If franchisees look like large firms, why don’t brands simply run the stores themselves? I ask whether keeping the brand and the stores in separate companies has value of its own, using private equity buyouts and changes in labor law.</p>
+    </article>
+  </div>
+  <p><a class="more" href="research.html">All research and publications</a></p>
+</section>
+<script type="module" src="assets/network-map.js"></script>

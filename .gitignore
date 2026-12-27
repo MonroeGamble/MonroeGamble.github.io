@@ -1,0 +1,3 @@
+.claude/
+# Reads local research databases; kept out of the public repo
+tools/build_network.py
